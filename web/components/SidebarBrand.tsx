@@ -55,7 +55,7 @@ export async function SidebarSalesStatus() {
   );
 }
 
-export function SidebarBrand() {
+export function SidebarBrand({ showSalesStatus = true }: { showSalesStatus?: boolean } = {}) {
   return (
     <div className="brand brand-stack">
       <div className="brand-official">
@@ -67,9 +67,11 @@ export function SidebarBrand() {
         <span>CONTROL CENTER</span>
       </div>
 
-      <Suspense fallback={<SidebarStatusPending />}>
-        <SidebarSalesStatus />
-      </Suspense>
+      {showSalesStatus && (
+        <Suspense fallback={<SidebarStatusPending />}>
+          <SidebarSalesStatus />
+        </Suspense>
+      )}
 
       <form action="/api/auth/logout" method="post">
         <button className="logout-button" type="submit" title="Вийти з Control Center">
