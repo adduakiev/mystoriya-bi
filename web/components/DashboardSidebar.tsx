@@ -7,16 +7,19 @@ import {
   LayoutDashboard,
   MapPin,
   Network,
+  Package,
   PackageSearch,
   Sparkles,
   Truck
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SidebarBrand } from "@/components/SidebarBrand";
+import { productsAvailable } from "@/lib/products-availability";
 
 const NAV: Array<[string, LucideIcon, string]> = [
   ["Оперативне керування", Sparkles, "/operating"],
   ["Огляд", LayoutDashboard, "/"],
+  ["Товари / Каталоги / Страви", Package, "/products"],
   ["Доставка", Truck, "/delivery"],
   ["Агрегатори", Network, "/aggregators"],
   ["Заклади", MapPin, "/locations"],
@@ -40,13 +43,16 @@ export function DashboardSidebar({
   statusTitle,
   statusDetail
 }: DashboardSidebarProps) {
+  const showProducts = productsAvailable();
+
   return (
-    <aside className="sidebar">
-      <SidebarBrand />
+    <aside className={activeHref === "/products" && showProducts ? "sidebar preview-sidebar" : "sidebar"}>
+      <SidebarBrand showSalesStatus={activeHref !== "/products"} />
 
       <nav>
         {NAV.map(([label, Icon, href]) => {
-          const target = lfl
+          if (href === "/products" && !showProducts) return null;
+          const target = lfl && href !== "/products"
             ? `${href}${href.includes("?") ? "&" : "?"}lfl=1`
             : href;
 

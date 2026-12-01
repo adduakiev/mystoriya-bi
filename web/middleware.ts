@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AUTH_COOKIE_NAME, createAccessToken, safeEqual } from "./lib/auth";
+import { productsAvailable } from "./lib/products-availability";
 
 const PUBLIC_PATHS = new Set(["/login", "/api/auth/login"]);
 
@@ -21,6 +22,9 @@ export async function middleware(request: NextRequest) {
   const expectedSession = await createAccessToken(configuredPassword);
 
   if (session && safeEqual(session, expectedSession)) {
+    if (pathname === "/products" && !productsAvailable()) {
+      return new NextResponse(null, { status: 404 });
+    }
     return NextResponse.next();
   }
 

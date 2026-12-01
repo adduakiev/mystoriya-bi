@@ -8,6 +8,7 @@ on:
       - codex/dynamics-periods-20261117
       - codex/lavina-confirmed-zero-20261117
       - codex/glovo-monthly-20261117
+      - feature/issue-56-products-analytics
 
 permissions:
   contents: read

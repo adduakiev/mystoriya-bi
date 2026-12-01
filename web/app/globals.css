@@ -98,6 +98,11 @@ a.table-row:hover { background: #121923; }
   .control-stack { justify-content: flex-start; }
   .kpi-grid { grid-template-columns: 1fr 1fr; }
   .reset-filter { margin-left: 0; }
+  .preview-sidebar { display: block; position: static; height: auto; padding: 6px 14px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .preview-sidebar .brand { display: none; }
+  .preview-sidebar nav { display: flex; overflow-x: auto; }
+  .preview-sidebar .nav-item { flex: 0 0 auto; min-height: 44px; font-size: 13px; }
+  .preview-sidebar .nav-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 }
 
 

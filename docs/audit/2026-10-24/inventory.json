@@ -989,6 +989,35 @@
         "web/lib/data/source.ts",
         "web/lib/data/types.ts"
       ]
+    },
+    {
+      "path": "/products",
+      "page": "web/app/products/page.tsx",
+      "component_tree": [
+        "web/app/layout.tsx",
+        "web/app/loading.tsx",
+        "web/app/products/page.tsx",
+        "web/components/AtomicDataSyncControl.tsx",
+        "web/components/DashboardSidebar.tsx",
+        "web/components/NavigationFeedback.tsx",
+        "web/components/SidebarBrand.tsx"
+      ],
+      "rpc": [],
+      "warehouse_relations": [],
+      "grain": "synthetic receipt line; daily revenue by group and totals by SKU",
+      "filters": "GET from/to/location/channel/catalog/group/loyalty/rule/zone; development and Preview only",
+      "timezone": "date-only synthetic fixture",
+      "freshness": "fixed synthetic fixture",
+      "status": "PREPARED",
+      "evidence_basis": "STATIC_REPOSITORY_ONLY",
+      "runtime_parity": "UNKNOWN",
+      "fallback": "NONE; isolated synthetic in-memory SQLite only",
+      "evidence": [
+        "web/app/products/page.tsx",
+        "web/lib/data/products-preview.ts",
+        "web/lib/data/source.ts",
+        "web/lib/data/types.ts"
+      ]
     }
   ],
   "api": [
@@ -2051,7 +2080,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/app/layout.tsx",
       "line": 50,
@@ -2091,7 +2121,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/app/layout.tsx",
       "line": 51,
@@ -2128,7 +2159,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/app/loading.tsx",
       "line": 3,
@@ -2165,7 +2197,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/app/loading.tsx",
       "line": 4,
@@ -2202,7 +2235,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/app/loading.tsx",
       "line": 5,
@@ -2238,7 +2272,8 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/AtomicDataSyncControl.tsx",
       "line": 45,
@@ -2285,7 +2320,8 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/AtomicDataSyncControl.tsx",
       "line": 48,
@@ -2324,7 +2360,8 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/AtomicDataSyncControl.tsx",
       "line": 48,
@@ -2363,7 +2400,8 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/AtomicDataSyncControl.tsx",
       "line": 49,
@@ -2381,7 +2419,7 @@
       "evidence": "web/components/AtomicDataSyncControl.tsx:49"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1082",
+      "id": "web/components/DashboardSidebar.tsx:1334",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2404,20 +2442,24 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 45,
+      "line": 50,
       "kind": "SidebarBrand",
       "displayed_kpi_definition": "SidebarBrand",
       "props": {},
-      "bindings": [],
+      "bindings": [
+        "activeHref !== \"/products\"",
+        "{activeHref !== \"/products\"}"
+      ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:45"
+      "evidence": "web/components/DashboardSidebar.tsx:50"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1106",
+      "id": "web/components/DashboardSidebar.tsx:1403",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2440,22 +2482,23 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 47,
+      "line": 52,
       "kind": "nav",
       "displayed_kpi_definition": "nav",
       "props": {},
       "bindings": [
-        "NAV.map(([label, Icon, href]) => { const target = lfl ? `${href}${href.includes(\"?\") ? \"&\" : \"?\"}lfl=1` : href; return ( <Fragment key={label}> <Link href={target} prefetch={false}"
+        "NAV.map(([label, Icon, href]) => { if (href === \"/products\" && !showProducts) return null; const target = lfl && href !== \"/products\" ? `${href}${href.includes(\"?\") ? \"&\" : \"?\"}lfl"
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:47"
+      "evidence": "web/components/DashboardSidebar.tsx:52"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1299",
+      "id": "web/components/DashboardSidebar.tsx:1686",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2478,10 +2521,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 54,
+      "line": 60,
       "kind": "Fragment",
       "displayed_kpi_definition": "Fragment",
       "props": {},
@@ -2492,10 +2536,10 @@
       ],
       "repeat_template": "NAV",
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:54"
+      "evidence": "web/components/DashboardSidebar.tsx:60"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1336",
+      "id": "web/components/DashboardSidebar.tsx:1723",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2518,10 +2562,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 55,
+      "line": 61,
       "kind": "Link",
       "displayed_kpi_definition": "Link",
       "props": {
@@ -2538,10 +2583,10 @@
       ],
       "repeat_template": "NAV",
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:55"
+      "evidence": "web/components/DashboardSidebar.tsx:61"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1625",
+      "id": "web/components/DashboardSidebar.tsx:2012",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2564,10 +2609,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 62,
+      "line": 68,
       "kind": "Icon",
       "displayed_kpi_definition": "Icon",
       "props": {},
@@ -2577,10 +2623,10 @@
       ],
       "repeat_template": "NAV",
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:62"
+      "evidence": "web/components/DashboardSidebar.tsx:68"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1750",
+      "id": "web/components/DashboardSidebar.tsx:2137",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2603,10 +2649,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 66,
+      "line": 72,
       "kind": "Link",
       "displayed_kpi_definition": "Glovo · Аналітика брендів",
       "props": {
@@ -2623,10 +2670,10 @@
       ],
       "repeat_template": "NAV",
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:66"
+      "evidence": "web/components/DashboardSidebar.tsx:72"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:2150",
+      "id": "web/components/DashboardSidebar.tsx:2537",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2649,10 +2696,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 73,
+      "line": 79,
       "kind": "BarChart3",
       "displayed_kpi_definition": "BarChart3",
       "props": {},
@@ -2662,10 +2710,10 @@
       ],
       "repeat_template": "NAV",
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:73"
+      "evidence": "web/components/DashboardSidebar.tsx:79"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:2328",
+      "id": "web/components/DashboardSidebar.tsx:2715",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2688,10 +2736,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 82,
+      "line": 88,
       "kind": "div",
       "displayed_kpi_definition": "div",
       "props": {},
@@ -2701,10 +2750,10 @@
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:82"
+      "evidence": "web/components/DashboardSidebar.tsx:88"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:2369",
+      "id": "web/components/DashboardSidebar.tsx:2756",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2727,17 +2776,18 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 83,
+      "line": 89,
       "kind": "span",
       "displayed_kpi_definition": "span",
       "props": {},
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:83"
+      "evidence": "web/components/DashboardSidebar.tsx:89"
     },
     {
       "id": "web/components/NavigationFeedback.tsx:2554",
@@ -2764,7 +2814,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/NavigationFeedback.tsx",
       "line": 77,
@@ -2804,7 +2855,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/NavigationFeedback.tsx",
       "line": 78,
@@ -2841,7 +2893,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/NavigationFeedback.tsx",
       "line": 79,
@@ -2878,7 +2931,8 @@
         "/login",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/NavigationFeedback.tsx",
       "line": 80,
@@ -2914,7 +2968,8 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/SidebarBrand.tsx",
       "line": 53,
@@ -2930,7 +2985,7 @@
       "evidence": "web/components/SidebarBrand.tsx:53"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2208",
+      "id": "web/components/SidebarBrand.tsx:2300",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2953,10 +3008,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 70,
+      "line": 71,
       "kind": "Suspense",
       "displayed_kpi_definition": "Suspense",
       "props": {},
@@ -2966,10 +3022,10 @@
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:70"
+      "evidence": "web/components/SidebarBrand.tsx:71"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2228",
+      "id": "web/components/SidebarBrand.tsx:2320",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2992,48 +3048,13 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
-      ],
-      "component": "web/components/SidebarBrand.tsx",
-      "line": 70,
-      "kind": "SidebarStatusPending",
-      "displayed_kpi_definition": "SidebarStatusPending",
-      "props": {},
-      "bindings": [],
-      "repeat_template": null,
-      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:70"
-    },
-    {
-      "id": "web/components/SidebarBrand.tsx:2263",
-      "paths": [
-        "/aggregators/glovo",
-        "/aggregators",
-        "/delivery",
-        "/digital/ads",
-        "/digital/app",
-        "/digital/audience",
-        "/digital/channels",
-        "/digital/commerce",
-        "/digital/funnel",
-        "/digital/local",
-        "/digital",
-        "/digital/seo",
-        "/digital/site",
-        "/digital/social",
-        "/digital/tracking",
-        "/dynamics",
-        "/explorer",
-        "/insights",
-        "/locations",
-        "/operating",
-        "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/SidebarBrand.tsx",
       "line": 71,
-      "kind": "SidebarSalesStatus",
-      "displayed_kpi_definition": "SidebarSalesStatus",
+      "kind": "SidebarStatusPending",
+      "displayed_kpi_definition": "SidebarStatusPending",
       "props": {},
       "bindings": [],
       "repeat_template": null,
@@ -3041,7 +3062,7 @@
       "evidence": "web/components/SidebarBrand.tsx:71"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2311",
+      "id": "web/components/SidebarBrand.tsx:2357",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -3064,10 +3085,48 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 74,
+      "line": 72,
+      "kind": "SidebarSalesStatus",
+      "displayed_kpi_definition": "SidebarSalesStatus",
+      "props": {},
+      "bindings": [],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/SidebarBrand.tsx:72"
+    },
+    {
+      "id": "web/components/SidebarBrand.tsx:2416",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl",
+        "/products"
+      ],
+      "component": "web/components/SidebarBrand.tsx",
+      "line": 76,
       "kind": "form",
       "displayed_kpi_definition": "Вийти",
       "props": {
@@ -3077,10 +3136,10 @@
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:74"
+      "evidence": "web/components/SidebarBrand.tsx:76"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2366",
+      "id": "web/components/SidebarBrand.tsx:2471",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -3103,10 +3162,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 75,
+      "line": 77,
       "kind": "button",
       "displayed_kpi_definition": "Вийти",
       "props": {
@@ -3116,10 +3176,10 @@
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:75"
+      "evidence": "web/components/SidebarBrand.tsx:77"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2456",
+      "id": "web/components/SidebarBrand.tsx:2561",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -3142,10 +3202,11 @@
         "/locations",
         "/operating",
         "/",
-        "/pnl"
+        "/pnl",
+        "/products"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 76,
+      "line": 78,
       "kind": "LogOut",
       "displayed_kpi_definition": "LogOut",
       "props": {},
@@ -3155,7 +3216,7 @@
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:76"
+      "evidence": "web/components/SidebarBrand.tsx:78"
     },
     {
       "id": "web/app/aggregators/page.tsx:1923",
@@ -18234,6 +18295,237 @@
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
       "evidence": "web/components/PnlTrendChart.tsx:137"
+    },
+    {
+      "id": "web/app/products/page.tsx:1964",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 52,
+      "kind": "DashboardSidebar",
+      "displayed_kpi_definition": "DashboardSidebar",
+      "props": {},
+      "bindings": [
+        "false",
+        "{false}"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:52"
+    },
+    {
+      "id": "web/app/products/page.tsx:2202",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 56,
+      "kind": "p",
+      "displayed_kpi_definition": "Синтетичні дані. Демонстраційні продажі за 16–20 листопада 2026 року. Суми після знижок, у гривнях.",
+      "props": {},
+      "bindings": [
+        "styles.source",
+        "{styles.source}"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:56"
+    },
+    {
+      "id": "web/app/products/page.tsx:2379",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 59,
+      "kind": "form",
+      "displayed_kpi_definition": "Усі Застосувати",
+      "props": {
+        "method": "\"get\"",
+        "action": "\"/products\"",
+        "aria-label": "\"Фільтри товарів\""
+      },
+      "bindings": [
+        "`panel ${styles.controls}`",
+        "([\"from\", \"to\"] as const).map(key => ( <label key={key}>{key === \"from\" ? \"Дата від\" : \"Дата до\"} <input type=\"date\" name={key} defaultValue={filters[key]} required /> </label> ))",
+        "key",
+        "key === \"from\" ? \"Дата від\" : \"Дата до\"",
+        "filters[key]",
+        "dimensions.map((key) => ( <label key={key}> {dimensionLabels[key]} <select name={key} defaultValue={filters[key]}> <option value=\"\">Усі</option> {Object.entries(productDimensions[k"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:59"
+    },
+    {
+      "id": "web/app/products/page.tsx:2621",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 62,
+      "kind": "input",
+      "displayed_kpi_definition": "input",
+      "props": {
+        "type": "\"date\"",
+        "name": "{key}"
+      },
+      "bindings": [
+        "key",
+        "filters[key]",
+        "{key}",
+        "{filters[key]}"
+      ],
+      "repeat_template": "([\"from\", \"to\"] as const)",
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:62"
+    },
+    {
+      "id": "web/app/products/page.tsx:2844",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 68,
+      "kind": "select",
+      "displayed_kpi_definition": "Усі",
+      "props": {
+        "name": "{key}"
+      },
+      "bindings": [
+        "key",
+        "filters[key]",
+        "Object.entries(productDimensions[key]).map(([id, label]) => ( <option key={id} value={id}>{label}</option> ))",
+        "id",
+        "label",
+        "{key}"
+      ],
+      "repeat_template": "dimensions",
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:68"
+    },
+    {
+      "id": "web/app/products/page.tsx:3214",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 77,
+      "kind": "button",
+      "displayed_kpi_definition": "Застосувати",
+      "props": {
+        "type": "\"submit\""
+      },
+      "bindings": [],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:77"
+    },
+    {
+      "id": "web/app/products/page.tsx:3294",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 78,
+      "kind": "Link",
+      "displayed_kpi_definition": "Скинути",
+      "props": {
+        "href": "\"/products\""
+      },
+      "bindings": [
+        "false",
+        "{false}"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:78"
+    },
+    {
+      "id": "web/app/products/page.tsx:3984",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 91,
+      "kind": "ul",
+      "displayed_kpi_definition": ".",
+      "props": {},
+      "bindings": [
+        "styles.chart",
+        "report.trend.map(([date, revenue]) => ( <li key={date} className={styles.day}> <time dateTime={date}>{date.slice(8)}.{date.slice(5, 7)}</time> <div className={styles.bars}> {groups",
+        "date",
+        "styles.day",
+        "date.slice(8)",
+        "date.slice(5, 7)"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:91"
+    },
+    {
+      "id": "web/app/products/page.tsx:5503",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 119,
+      "kind": "table",
+      "displayed_kpi_definition": "Артикул Оригінальна назва Кількість Виручка після знижок До знижок Знижка Середня ціна продажу Собівартість Унікальні чеки",
+      "props": {},
+      "bindings": [
+        "styles.table",
+        "report.products.map((product) => ( <tr key={product.sku}> <th scope=\"row\">{product.sku}</th> <td>{product.name}</td> <td>{product.quantity}</td> <td>{money.format(product.revenueKo",
+        "product.sku",
+        "product.name",
+        "product.quantity",
+        "money.format(product.revenueKopiykas / 100)"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:119"
+    },
+    {
+      "id": "web/app/products/page.tsx:7024",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 152,
+      "kind": "details",
+      "displayed_kpi_definition": "Деталізація цін, знижок і доставок · позицій Ціна каталогу діє на дату продажу. Собівартість і ціна продажу наведені за одиницю. Адреси в цьому прикладі вигадані.",
+      "props": {},
+      "bindings": [
+        "report.details.length",
+        "styles.scrollRegion",
+        "0"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:152"
+    },
+    {
+      "id": "web/app/products/page.tsx:7425",
+      "paths": [
+        "/products"
+      ],
+      "component": "web/app/products/page.tsx",
+      "line": 156,
+      "kind": "table",
+      "displayed_kpi_definition": "/",
+      "props": {},
+      "bindings": [
+        "styles.table",
+        "[\"Дата\", \"Чек / позиція\", \"Артикул\", \"Каталог\", \"Тип замовлення Syrve\", \"Ціна каталогу\", \"Ціна продажу\", \"Собівартість одиниці\", \"Знижка\", \"Умова знижки\", \"Лояльність\", \"Місто\", \"З",
+        "title",
+        "report.details.map(row => ( <tr key={row.receipt + \"/\" + row.line_id}> <td>{row.day}</td><td>{row.receipt} / {row.line_id}</td><td>{row.sku}</td> <td>{row.catalog_name}</td><td>{ro",
+        "row.receipt + \"/\" + row.line_id",
+        "row.day"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/app/products/page.tsx:156"
     }
   ]
 }
