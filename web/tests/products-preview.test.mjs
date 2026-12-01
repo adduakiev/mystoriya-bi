@@ -180,3 +180,20 @@ test('product store deduplicates exact source events and rejects conflicts witho
     assert.equal(count(), before);
   } finally { db.close(); }
 });
+
+test('each product database is private to its reader and contains only its mapped receipts', () => {
+  const {openDemoProductStore} = load('lib/products/store.ts');
+  const first = openDemoProductStore();
+  const second = openDemoProductStore();
+  try {
+    assert.equal(first.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+    assert.deepEqual(first.prepare('PRAGMA foreign_key_check').all(), []);
+    first.exec("DELETE FROM sale WHERE receipt='demo-01'");
+    assert.equal(first.prepare("SELECT count(*) n FROM sale WHERE receipt='demo-01'").get().n, 0);
+    assert.equal(second.prepare("SELECT count(*) n FROM sale WHERE receipt='demo-01'").get().n, 3);
+    assert.deepEqual(second.prepare('PRAGMA database_list').all().map(database => database.name), ['main']);
+  } finally {
+    first.close();
+    second.close();
+  }
+});
