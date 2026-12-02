@@ -103,6 +103,60 @@ test('actual refresh control is disabled and explains the gate without asserting
   }
 });
 
+test('sidebar is read-only and distinguishes a warehouse receipt from verified Syrve coverage', async () => {
+  const warehouse = {
+    source:'supabase', status:'success', cutoffDate:'2026-12-01',
+    lastSuccessfulSync:'2026-12-02T01:04:31.889340+00:00'
+  };
+  let metadata = warehouse;
+  const { SidebarSalesStatus } = load('../components/SidebarBrand.tsx', {
+    'lucide-react': { LogOut: () => null },
+    '@/lib/data/source': { loadSalesDataStatus: async () => metadata }
+  });
+  const render = async () => renderToStaticMarkup(await SidebarSalesStatus());
+
+  const actual = await render();
+  assert.match(actual, /Останній успішний імпорт у сховище: 02\.12\.2026, 03:04 \(Київ\)/);
+  assert.match(actual, /Найновіша дата за журналом імпорту: 01\.12\.2026/);
+  assert.match(actual, /Повнота даних і останнє оновлення саме з Syrve не підтверджені/);
+  assert.match(actual, /03:00 \(Київ\)/);
+  assert.doesNotMatch(actual, /button|Google Sheets|Excel|Повні дані по/);
+
+  const { parseSyrveCoverage } = load('../lib/data/source.ts', {
+    'server-only': {}, 'next/cache': { unstable_cache: fn => fn }
+  });
+  const trusted = {
+    lastSuccessfulSync:warehouse.lastSuccessfulSync,
+    latestDate:'2026-12-01', verifiedLocations:3, expectedLocations:8, lastFullDay:'2026-11-30'
+  };
+  metadata = {...warehouse, syrve:parseSyrveCoverage(trusted)};
+  const partial = await render();
+  assert.match(partial, /Останній успішний імпорт із Syrve: 02\.12\.2026, 03:04/);
+  assert.match(partial, /Перевірено 01\.12\.2026: 3 з 8/);
+  assert.match(partial, /Останній день із повними даними: 30\.11\.2026/);
+  assert.doesNotMatch(partial, /button|у сховище/);
+
+  assert.deepEqual(parseSyrveCoverage({...trusted,lastFullDay:null}), {...trusted,lastFullDay:null});
+  for (const invalid of [
+    {...trusted,lastFullDay:'2026-12-01'}, {...trusted,lastFullDay:'2026-12-02'},
+    {...trusted,verifiedLocations:9}, {...trusted,expectedLocations:'8'},
+    {...trusted,lastSuccessfulSync:'2026-12-02T01:04:31'},
+    {...trusted,latestDate:'2026-02-30'}
+  ]) assert.equal(parseSyrveCoverage(invalid), undefined);
+
+  // The same supplied timestamps may not be reused for a fallback or bad payload.
+  for (metadata of [
+    {...warehouse, source:'google-sheets', status:'fallback'},
+    {...warehouse, source:'unknown', status:'unavailable'},
+    {...warehouse, cutoffDate:'2026-02-30', lastSuccessfulSync:'2026-02-30T01:04:31Z'}
+  ]) {
+    const html = await render();
+    assert.match(html, /Останній успішний імпорт у сховище: невідомо/);
+    assert.match(html, /Найновіша дата за журналом імпорту: невідома/);
+    assert.doesNotMatch(html, /01\.12|03:04|button/);
+  }
+});
+
 test('Edge entrypoint has no dormant public CSV, mutation RPC, secret or bypass path', () => {
   const entry = readFileSync(new URL('../../supabase/functions/sync-google-sheet/index.ts', import.meta.url), 'utf8');
   assert.equal((entry.match(/\bDeno\.serve\s*\(/g) ?? []).length, 1);
