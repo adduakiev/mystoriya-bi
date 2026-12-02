@@ -454,11 +454,12 @@ async function fetchSupabaseStatus(password: string): Promise<SalesDataStatus> {
     throw new Error("Supabase status is unavailable");
   }
 
+  const syrve = parseSyrveCoverage(payload.syrve);
   return {
     source: "supabase",
     cutoffDate: payload.cutoffDate ?? null,
     lastSuccessfulSync: payload.lastSuccessfulSync ?? null,
-    syrve: parseSyrveCoverage(payload.syrve),
+    ...(syrve ? { syrve } : {}),
     warehouseRows: toNullableNumber(payload.warehouseRows),
     monthlyAggregateRows: toNullableNumber(payload.monthlyAggregateRows),
     weeklyAggregateRows: toNullableNumber(payload.weeklyAggregateRows),
