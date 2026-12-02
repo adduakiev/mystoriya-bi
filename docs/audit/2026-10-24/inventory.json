@@ -19,7 +19,6 @@
         "web/app/aggregators/glovo/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/NavigationFeedback.tsx",
         "web/components/SidebarBrand.tsx"
@@ -54,7 +53,6 @@
         "web/app/aggregators/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/KpiCard.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -93,7 +91,6 @@
         "web/app/delivery/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DeliveryVsAggregatorChart.tsx",
         "web/components/KpiCard.tsx",
@@ -138,7 +135,6 @@
         "web/app/digital/layout.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalAdsTrendChart.tsx",
         "web/components/DigitalReportShell.tsx",
@@ -183,7 +179,6 @@
         "web/app/digital/layout.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -228,7 +223,6 @@
         "web/app/digital/layout.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -272,7 +266,6 @@
         "web/app/digital/layout.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -316,7 +309,6 @@
         "web/app/digital/layout.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -357,7 +349,6 @@
         "web/app/digital/layout.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -400,7 +391,6 @@
         "web/app/digital/local/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -440,7 +430,6 @@
         "web/app/digital/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalHistoryChart.tsx",
         "web/components/DigitalReportShell.tsx",
@@ -497,7 +486,6 @@
         "web/app/digital/seo/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -541,7 +529,6 @@
         "web/app/digital/site/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -590,7 +577,6 @@
         "web/app/digital/social/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/DigitalSourceEvidence.tsx",
@@ -633,7 +619,6 @@
         "web/app/digital/tracking/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DigitalReportShell.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -686,7 +671,6 @@
         "web/app/dynamics/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/DynamicsComparisonCell.tsx",
         "web/components/MultiYearMetricChart.tsx",
@@ -730,7 +714,6 @@
         "web/app/explorer/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/ExplorerComparisonChart.tsx",
         "web/components/NavigationFeedback.tsx",
@@ -771,7 +754,6 @@
         "web/app/insights/page.tsx",
         "web/app/layout.tsx",
         "web/app/loading.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/NavigationFeedback.tsx",
         "web/components/SidebarBrand.tsx"
@@ -811,7 +793,6 @@
         "web/app/layout.tsx",
         "web/app/loading.tsx",
         "web/app/locations/page.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/KpiCard.tsx",
         "web/components/LocationsComparisonChart.tsx",
@@ -875,7 +856,6 @@
         "web/app/layout.tsx",
         "web/app/loading.tsx",
         "web/app/operating/page.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/NavigationFeedback.tsx",
         "web/components/OperatingTasks.tsx",
@@ -921,7 +901,6 @@
         "web/app/layout.tsx",
         "web/app/loading.tsx",
         "web/app/page.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/ChannelMixChart.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/KpiCard.tsx",
@@ -966,7 +945,6 @@
         "web/app/layout.tsx",
         "web/app/loading.tsx",
         "web/app/pnl/page.tsx",
-        "web/components/AtomicDataSyncControl.tsx",
         "web/components/DashboardSidebar.tsx",
         "web/components/NavigationFeedback.tsx",
         "web/components/PnlTrendChart.tsx",
@@ -2215,172 +2193,6 @@
       "evidence": "web/app/loading.tsx:5"
     },
     {
-      "id": "web/components/AtomicDataSyncControl.tsx:1955",
-      "paths": [
-        "/aggregators/glovo",
-        "/aggregators",
-        "/delivery",
-        "/digital/ads",
-        "/digital/app",
-        "/digital/audience",
-        "/digital/channels",
-        "/digital/commerce",
-        "/digital/funnel",
-        "/digital/local",
-        "/digital",
-        "/digital/seo",
-        "/digital/site",
-        "/digital/social",
-        "/digital/tracking",
-        "/dynamics",
-        "/explorer",
-        "/insights",
-        "/locations",
-        "/operating",
-        "/",
-        "/pnl"
-      ],
-      "component": "web/components/AtomicDataSyncControl.tsx",
-      "line": 45,
-      "kind": "button",
-      "displayed_kpi_definition": "{`Оновити дані з Google Sheets · дані по ${initialCutoff ?? \"—\"}`}",
-      "props": {
-        "type": "\"button\"",
-        "title": "{`Оновити дані з Google Sheets · дані по ${initialCutoff ?? \"—\"}`}",
-        "aria-label": "\"Оновити дані з Google Sheets\""
-      },
-      "bindings": [
-        "`data-sync-button ${phase}`",
-        "phase === \"running\"",
-        "refreshData",
-        "`Оновити дані з Google Sheets · дані по ${initialCutoff ?? \"—\"}`",
-        "phase === \"success\" ? <Check size={13} /> : phase === \"error\" ? <TriangleAlert size={13} /> : <RefreshCw size={13} className={phase === \"running\" ? \"sync-spin\" : undefined} />",
-        "{`data-sync-button ${phase}`}"
-      ],
-      "repeat_template": null,
-      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/AtomicDataSyncControl.tsx:45"
-    },
-    {
-      "id": "web/components/AtomicDataSyncControl.tsx:2227",
-      "paths": [
-        "/aggregators/glovo",
-        "/aggregators",
-        "/delivery",
-        "/digital/ads",
-        "/digital/app",
-        "/digital/audience",
-        "/digital/channels",
-        "/digital/commerce",
-        "/digital/funnel",
-        "/digital/local",
-        "/digital",
-        "/digital/seo",
-        "/digital/site",
-        "/digital/social",
-        "/digital/tracking",
-        "/dynamics",
-        "/explorer",
-        "/insights",
-        "/locations",
-        "/operating",
-        "/",
-        "/pnl"
-      ],
-      "component": "web/components/AtomicDataSyncControl.tsx",
-      "line": 48,
-      "kind": "Check",
-      "displayed_kpi_definition": "Check",
-      "props": {},
-      "bindings": [
-        "13",
-        "{13}"
-      ],
-      "repeat_template": null,
-      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/AtomicDataSyncControl.tsx:48"
-    },
-    {
-      "id": "web/components/AtomicDataSyncControl.tsx:2269",
-      "paths": [
-        "/aggregators/glovo",
-        "/aggregators",
-        "/delivery",
-        "/digital/ads",
-        "/digital/app",
-        "/digital/audience",
-        "/digital/channels",
-        "/digital/commerce",
-        "/digital/funnel",
-        "/digital/local",
-        "/digital",
-        "/digital/seo",
-        "/digital/site",
-        "/digital/social",
-        "/digital/tracking",
-        "/dynamics",
-        "/explorer",
-        "/insights",
-        "/locations",
-        "/operating",
-        "/",
-        "/pnl"
-      ],
-      "component": "web/components/AtomicDataSyncControl.tsx",
-      "line": 48,
-      "kind": "TriangleAlert",
-      "displayed_kpi_definition": "TriangleAlert",
-      "props": {},
-      "bindings": [
-        "13",
-        "{13}"
-      ],
-      "repeat_template": null,
-      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/AtomicDataSyncControl.tsx:48"
-    },
-    {
-      "id": "web/components/AtomicDataSyncControl.tsx:2307",
-      "paths": [
-        "/aggregators/glovo",
-        "/aggregators",
-        "/delivery",
-        "/digital/ads",
-        "/digital/app",
-        "/digital/audience",
-        "/digital/channels",
-        "/digital/commerce",
-        "/digital/funnel",
-        "/digital/local",
-        "/digital",
-        "/digital/seo",
-        "/digital/site",
-        "/digital/social",
-        "/digital/tracking",
-        "/dynamics",
-        "/explorer",
-        "/insights",
-        "/locations",
-        "/operating",
-        "/",
-        "/pnl"
-      ],
-      "component": "web/components/AtomicDataSyncControl.tsx",
-      "line": 49,
-      "kind": "RefreshCw",
-      "displayed_kpi_definition": "RefreshCw",
-      "props": {},
-      "bindings": [
-        "13",
-        "phase === \"running\" ? \"sync-spin\" : undefined",
-        "{13}",
-        "{phase === \"running\" ? \"sync-spin\" : undefined}"
-      ],
-      "repeat_template": null,
-      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/AtomicDataSyncControl.tsx:49"
-    },
-    {
       "id": "web/components/DashboardSidebar.tsx:1082",
       "paths": [
         "/aggregators/glovo",
@@ -2891,7 +2703,7 @@
       "evidence": "web/components/NavigationFeedback.tsx:80"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:1793",
+      "id": "web/components/SidebarBrand.tsx:1687",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2917,20 +2729,20 @@
         "/pnl"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 53,
-      "kind": "AtomicDataSyncControl",
-      "displayed_kpi_definition": "AtomicDataSyncControl",
+      "line": 58,
+      "kind": "SidebarWarehouseStatus",
+      "displayed_kpi_definition": "SidebarWarehouseStatus",
       "props": {},
       "bindings": [
-        "cutoff === \"—\" ? null : status.cutoffDate",
-        "{cutoff === \"—\" ? null : status.cutoffDate}"
+        "status",
+        "{status}"
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:53"
+      "evidence": "web/components/SidebarBrand.tsx:58"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2208",
+      "id": "web/components/SidebarBrand.tsx:3555",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2956,7 +2768,7 @@
         "/pnl"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 70,
+      "line": 104,
       "kind": "Suspense",
       "displayed_kpi_definition": "Suspense",
       "props": {},
@@ -2966,10 +2778,10 @@
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:70"
+      "evidence": "web/components/SidebarBrand.tsx:104"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2228",
+      "id": "web/components/SidebarBrand.tsx:3575",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2995,17 +2807,17 @@
         "/pnl"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 70,
+      "line": 104,
       "kind": "SidebarStatusPending",
       "displayed_kpi_definition": "SidebarStatusPending",
       "props": {},
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:70"
+      "evidence": "web/components/SidebarBrand.tsx:104"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2263",
+      "id": "web/components/SidebarBrand.tsx:3610",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -3031,17 +2843,17 @@
         "/pnl"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 71,
+      "line": 105,
       "kind": "SidebarSalesStatus",
       "displayed_kpi_definition": "SidebarSalesStatus",
       "props": {},
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:71"
+      "evidence": "web/components/SidebarBrand.tsx:105"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2311",
+      "id": "web/components/SidebarBrand.tsx:3658",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -3067,7 +2879,7 @@
         "/pnl"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 74,
+      "line": 108,
       "kind": "form",
       "displayed_kpi_definition": "Вийти",
       "props": {
@@ -3077,10 +2889,10 @@
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:74"
+      "evidence": "web/components/SidebarBrand.tsx:108"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2366",
+      "id": "web/components/SidebarBrand.tsx:3713",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -3106,7 +2918,7 @@
         "/pnl"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 75,
+      "line": 109,
       "kind": "button",
       "displayed_kpi_definition": "Вийти",
       "props": {
@@ -3116,10 +2928,10 @@
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:75"
+      "evidence": "web/components/SidebarBrand.tsx:109"
     },
     {
-      "id": "web/components/SidebarBrand.tsx:2456",
+      "id": "web/components/SidebarBrand.tsx:3803",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -3145,7 +2957,7 @@
         "/pnl"
       ],
       "component": "web/components/SidebarBrand.tsx",
-      "line": 76,
+      "line": 110,
       "kind": "LogOut",
       "displayed_kpi_definition": "LogOut",
       "props": {},
@@ -3155,7 +2967,7 @@
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/SidebarBrand.tsx:76"
+      "evidence": "web/components/SidebarBrand.tsx:110"
     },
     {
       "id": "web/app/aggregators/page.tsx:1923",
