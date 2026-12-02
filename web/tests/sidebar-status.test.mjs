@@ -91,15 +91,13 @@ test("successful status preserves measured zero and missing counts with the exis
     monthlyAggregateRows: null, weeklyAggregateRows: null
   });
   assert.equal(fetch.mock.callCount(), 1);
-  assert.deepEqual(policies.find(p => p.keys[0] === "myastoriya-sales-status-v2").options,
+  assert.deepEqual(policies.find(p => p.keys[0] === "myastoriya-sales-status-v3").options,
     {revalidate: 60, tags: ["sales-data-status"]});
 });
 
 function brand(loadSalesDataStatus) {
   return load("../components/SidebarBrand.tsx", {
-    "@/lib/data/source": {loadSalesDataStatus},
-    "@/components/AtomicDataSyncControl": {AtomicDataSyncControl: ({initialCutoff}) =>
-      React.createElement("button", {"data-cutoff": initialCutoff}, "sync")}
+    "@/lib/data/source": {loadSalesDataStatus}
   });
 }
 
@@ -129,20 +127,20 @@ for (const cutoffDate of [null, "bad", "2026-02-30"]) {
   test(`missing/invalid cutoff ${cutoffDate} cannot crash or display green warehouse status`, async () => {
     const {SidebarSalesStatus} = brand(async () => ({...unknown, source: "supabase", status: "success", cutoffDate}));
     const html = renderToStaticMarkup(await SidebarSalesStatus());
-    assert.match(html, /Статус даних недоступний/);
+    assert.match(html, /Найновіша дата за журналом імпорту: невідома/);
     assert.doesNotMatch(html, /data-health ok|Sync OK|Google Sheets/);
-    assert.doesNotMatch(html, /data-cutoff=/, "invalid dates must not reach the sync control formatter");
+    assert.doesNotMatch(html, /<button/, "the status must not expose a manual sync control");
   });
 }
 
 test("unknown status never claims a Google Sheets fallback; valid status displays the returned cutoff", async () => {
   const unavailable = brand(async () => unknown);
-  assert.match(renderToStaticMarkup(await unavailable.SidebarSalesStatus()), /Статус даних недоступний/);
+  assert.match(renderToStaticMarkup(await unavailable.SidebarSalesStatus()), /Найновіша дата за журналом імпорту: невідома/);
   const available = brand(async () => ({...unknown, source: "supabase", status: "success", cutoffDate: "2026-10-22"}));
   const html = renderToStaticMarkup(await available.SidebarSalesStatus());
   assert.doesNotMatch(html, /data-health ok/, "RPC success is not a source freshness/last-run guarantee");
   assert.match(html, /22\.10\.2026/);
-  assert.match(html, /Warehouse · актуальність UNKNOWN/);
+  assert.match(html, /Повнота даних і останнє оновлення саме з Syrve не підтверджені/);
   assert.doesNotMatch(html, /Sync OK|Google Sheets/);
 });
 
@@ -153,6 +151,24 @@ test("false-green regression: a stale snapshot with RPC success remains unverifi
     cutoffDate:"2026-10-26", lastSuccessfulSync:"2026-10-30T04:15:23Z", warehouseRows:46286}));
   const html = renderToStaticMarkup(await loaded.SidebarSalesStatus());
   assert.match(html, /26\.10\.2026/);
-  assert.match(html, /Warehouse · актуальність UNKNOWN/);
+  assert.match(html, /Повнота даних і останнє оновлення саме з Syrve не підтверджені/);
   assert.doesNotMatch(html, /data-health ok|Sync OK|синхронізовано успішно/);
+});
+
+
+test("guarded status source parses valid coverage without requesting a dataset", async t => {
+  configure(t);
+  const payload = {
+    status:"success", cutoffDate:"2026-12-01", lastSuccessfulSync:"2026-12-02T01:04:31.88934+00:00",
+    syrve: {lastSuccessfulSync:"2026-12-02T01:04:31.88934+00:00",
+      latestDate:"2026-12-01", verifiedLocations:3, expectedLocations:8, lastFullDay:"2026-11-30"}
+  };
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async url => {requests.push(url); return Response.json(payload);});
+  const {loadSalesDataStatus} = transport();
+  assert.deepEqual((await loadSalesDataStatus()).syrve, payload.syrve);
+  payload.syrve.lastFullDay = "2026-12-01";
+  assert.equal(Object.hasOwn(await loadSalesDataStatus(), "syrve"), false);
+  assert.equal(requests.length, 2);
+  assert.ok(requests.every(url => url.endsWith("/bi_sync_status")));
 });

@@ -48,13 +48,13 @@ test('request identifiers preserve bigint decimal text and reject imprecise numb
   for(const value of [0,-1,1.5,Number.MAX_SAFE_INTEGER+1,'01','1e3','-1',null]) assert.equal(helper.salesRequestId(value),null);
 });
 
-test('trigger sends no caller-controlled DB parameters and returns exact server request id', async () => {
-  const calls=[];
-  const r=routes(async(name,args)=>{calls.push([name,args]);return {requestId:'456',alreadyRunning:true};});
+test('authorized legacy start is retired before database access or cache invalidation', async () => {
+  const r=routes(()=>assert.fail('must not trigger import'));
   const response=await r.post(request());
-  assert.equal(response.status,202);
-  assert.deepEqual(await response.json(),{ok:true,requestId:'456',alreadyRunning:true});
-  assert.deepEqual(calls,[['bi_trigger_atomic_sync',{}]]);
+  assert.equal(response.status,410);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.equal((await response.json()).code,'LEGACY_SALES_REFRESH_RETIRED');
+  assert.equal((await r.post(request({trigger:true}))).status,400);
 });
 
 test('GET cannot confirm another request, historical success or non-atomic completion', async () => {

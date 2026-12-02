@@ -28,10 +28,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, ...progress }, { headers: refreshHeaders });
     }
     if (Object.keys(body).length) return NextResponse.json({ error: "Invalid request" }, { status: 400, headers: refreshHeaders });
-    const result = await callBiRpc<{ requestId?: string | number; alreadyRunning?: boolean }>("bi_trigger_atomic_sync", {}, 10_000);
-    const id = salesRequestId(result.requestId);
-    if (!id) throw new Error("Missing request receipt");
-    return NextResponse.json({ ok: true, requestId: id, alreadyRunning: result.alreadyRunning === true }, { status: 202, headers: refreshHeaders });
+    // Base sales are synchronized by the Syrve schedule, never by a browser POST.
+    return NextResponse.json({
+      ok: false,
+      code: "LEGACY_SALES_REFRESH_RETIRED",
+      error: "Ручний імпорт вимкнено. Дані продажів оновлюються за розкладом Syrve."
+    }, { status: 410, headers: refreshHeaders });
   } catch {
     return NextResponse.json({ ok: false, error: "Не вдалося запустити або підтвердити оновлення. Наявний звіт збережено." }, { status: 503, headers: refreshHeaders });
   }

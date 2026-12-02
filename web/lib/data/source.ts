@@ -20,10 +20,19 @@ const LOCATION_MAPPING: Record<string, string> = {
   "Софія (NEW)": "Софія"
 };
 
+export type SyrveCoverage = {
+  lastSuccessfulSync: string;
+  latestDate: string;
+  verifiedLocations: number;
+  expectedLocations: number;
+  lastFullDay: string | null;
+};
+
 export type SalesDataStatus = {
   source: "supabase" | "google-sheets" | "unknown";
   cutoffDate: string | null;
   lastSuccessfulSync: string | null;
+  syrve?: SyrveCoverage;
   warehouseRows: number | null;
   monthlyAggregateRows: number | null;
   weeklyAggregateRows: number | null;
@@ -51,6 +60,7 @@ type SupabaseStatusPayload = {
   source?: string;
   cutoffDate?: string | null;
   lastSuccessfulSync?: string | null;
+  syrve?: unknown;
   warehouseRows?: number | string | null;
   monthlyAggregateRows?: number | string | null;
   weeklyAggregateRows?: number | string | null;
@@ -401,6 +411,29 @@ async function fetchSalesDataset(): Promise<SalesDataset> {
   };
 }
 
+function isBusinessDay(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+export function parseSyrveCoverage(value: unknown): SyrveCoverage | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return;
+  const { lastSuccessfulSync, latestDate, verifiedLocations, expectedLocations, lastFullDay } =
+    value as Record<string, unknown>;
+  if (typeof lastSuccessfulSync !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/.test(lastSuccessfulSync) ||
+      !isBusinessDay(lastSuccessfulSync.slice(0, 10)) ||
+      !Number.isFinite(Date.parse(lastSuccessfulSync)) ||
+      !isBusinessDay(latestDate) ||
+      typeof expectedLocations !== "number" || !Number.isSafeInteger(expectedLocations) || expectedLocations < 1 ||
+      typeof verifiedLocations !== "number" || !Number.isSafeInteger(verifiedLocations) ||
+      verifiedLocations < 0 || verifiedLocations > expectedLocations ||
+      (lastFullDay !== null && (!isBusinessDay(lastFullDay) || lastFullDay > latestDate ||
+        (lastFullDay === latestDate && verifiedLocations !== expectedLocations)))) return;
+  return {lastSuccessfulSync, latestDate, verifiedLocations, expectedLocations, lastFullDay};
+}
+
 async function fetchSupabaseStatus(password: string): Promise<SalesDataStatus> {
   const response = await fetch(`${BI_SUPABASE_URL}/rest/v1/rpc/bi_sync_status`, {
     method: "POST",
@@ -421,10 +454,12 @@ async function fetchSupabaseStatus(password: string): Promise<SalesDataStatus> {
     throw new Error("Supabase status is unavailable");
   }
 
+  const syrve = parseSyrveCoverage(payload.syrve);
   return {
     source: "supabase",
     cutoffDate: payload.cutoffDate ?? null,
     lastSuccessfulSync: payload.lastSuccessfulSync ?? null,
+    ...(syrve ? { syrve } : {}),
     warehouseRows: toNullableNumber(payload.warehouseRows),
     monthlyAggregateRows: toNullableNumber(payload.monthlyAggregateRows),
     weeklyAggregateRows: toNullableNumber(payload.weeklyAggregateRows),
@@ -457,7 +492,7 @@ const getCachedSalesStatus = unstable_cache(
     // A failed status request provides no evidence about either data source.
     return unavailableSalesStatus();
   },
-  ["myastoriya-sales-status-v2"],
+  ["myastoriya-sales-status-v3"],
   {
     revalidate: 60,
     tags: ["sales-data-status"]
