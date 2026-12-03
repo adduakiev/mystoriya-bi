@@ -10,16 +10,24 @@
     "test:full": "node --test --test-concurrency=2 tests/*.test.mjs"
   },
   "dependencies": {
+    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-virtual": "^3.14.31",
+    "echarts": "^6.1.0",
+    "echarts-for-react": "^3.1.0",
+    "esbuild": "^0.28.2",
     "lucide-react": "0.544.0",
     "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1",
-    "recharts": "3.2.1"
+    "recharts": "3.2.1",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5"
   },
   "overrides": {

@@ -234,3 +234,8 @@ web/.env*
 !web/.env.example
 !web/lib/
 !web/lib/digital-quality.ts
+
+!web/commercial/lib/
+web/menu-snapshot/
+web/commercial/menu.generated.css
+web/public/commercial-worker.js

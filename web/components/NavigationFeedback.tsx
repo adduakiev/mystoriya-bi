@@ -11,7 +11,7 @@ export function NavigationFeedback() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const routeKey = useMemo(
-    () => `${pathname}?${searchParams.toString()}`,
+    () => `${pathname}?${searchParams?.toString() ?? ""}`,
     [pathname, searchParams]
   );
   const [active, setActive] = useState(false);
