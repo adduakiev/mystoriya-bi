@@ -37,13 +37,17 @@ for (const lfl of [false, true]) {
     const {links, Link} = captureLinks();
     const {DashboardSidebar} = loadTsx("../components/DashboardSidebar.tsx", {
       "next/link": {default: Link},
+      "@/commercial/screens": loadTsx("../commercial/screens.ts"),
       "@/components/SidebarBrand": {SidebarBrand: () => null}
     });
     for (const activeHref of sidebarRoutes) {
       links.length = 0;
-      renderToStaticMarkup(createElement(DashboardSidebar, {
+      const html = renderToStaticMarkup(createElement(DashboardSidebar, {
         activeHref, lfl, statusTitle: "Fixture", statusDetail: "Fixture"
       }));
+      for (const target of ["/menu", "/menu?tab=1", "/menu?tab=2", "/menu?tab=3", "/menu?tab=4"]) {
+        assert.ok(html.includes('href="' + target + '"'), target);
+      }
       assert.deepEqual(links.map(link => link.href), sidebarRoutes.map(href => lfl && href !== "/aggregators/glovo" ? `${href}?lfl=1` : href));
       for (const [index, link] of links.entries()) {
         assert.equal(link.prefetch, false, `${link.href} must explicitly disable Next Link prefetch`);

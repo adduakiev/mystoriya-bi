@@ -1013,6 +1013,16 @@
       "reason": "Do not exercise sync/task/manual-run mutations during read-only audit"
     },
     {
+      "path": "/api/commercial/[asset]",
+      "file": "web/app/api/commercial/[asset]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "evidence_basis": "STATIC_ONLY",
+      "audit_execution": "NOT_INVOKED",
+      "reason": "Do not exercise sync/task/manual-run mutations during read-only audit"
+    },
+    {
       "path": "/api/data-sync",
       "file": "web/app/api/data-sync/route.ts",
       "methods": [
@@ -2381,7 +2391,7 @@
       "evidence": "web/components/AtomicDataSyncControl.tsx:49"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1082",
+      "id": "web/components/DashboardSidebar.tsx:951",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2407,55 +2417,23 @@
         "/pnl"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 45,
-      "kind": "SidebarBrand",
-      "displayed_kpi_definition": "SidebarBrand",
-      "props": {},
-      "bindings": [],
-      "repeat_template": null,
-      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:45"
-    },
-    {
-      "id": "web/components/DashboardSidebar.tsx:1106",
-      "paths": [
-        "/aggregators/glovo",
-        "/aggregators",
-        "/delivery",
-        "/digital/ads",
-        "/digital/app",
-        "/digital/audience",
-        "/digital/channels",
-        "/digital/commerce",
-        "/digital/funnel",
-        "/digital/local",
-        "/digital",
-        "/digital/seo",
-        "/digital/site",
-        "/digital/social",
-        "/digital/tracking",
-        "/dynamics",
-        "/explorer",
-        "/insights",
-        "/locations",
-        "/operating",
-        "/",
-        "/pnl"
-      ],
-      "component": "web/components/DashboardSidebar.tsx",
-      "line": 47,
-      "kind": "nav",
-      "displayed_kpi_definition": "nav",
+      "line": 34,
+      "kind": "details",
+      "displayed_kpi_definition": "МЕНЮ",
       "props": {},
       "bindings": [
-        "NAV.map(([label, Icon, href]) => { const target = lfl ? `${href}${href.includes(\"?\") ? \"&\" : \"?\"}lfl=1` : href; return ( <Fragment key={label}> <Link href={target} prefetch={false}"
+        "mobile ? \"menu-nav mobile-menu-nav\" : \"menu-nav\"",
+        "screens.map((name, index) => ( <a key={name} href={index ? \"/menu?tab=\" + index : \"/menu\"} className=\"nav-item nav-child\">{name}</a> ))",
+        "name",
+        "index ? \"/menu?tab=\" + index : \"/menu\"",
+        "{mobile ? \"menu-nav mobile-menu-nav\" : \"menu-nav\"}"
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:47"
+      "evidence": "web/components/DashboardSidebar.tsx:34"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1299",
+      "id": "web/components/DashboardSidebar.tsx:1098",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2481,21 +2459,20 @@
         "/pnl"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 54,
-      "kind": "Fragment",
-      "displayed_kpi_definition": "Fragment",
+      "line": 36,
+      "kind": "Utensils",
+      "displayed_kpi_definition": "Utensils",
       "props": {},
       "bindings": [
-        "label",
-        "href === \"/aggregators\" && ( <Link href=\"/aggregators/glovo\" prefetch={false} aria-label=\"Агрегатори → Glovo · Аналітика брендів\" aria-current={activeHref === \"/aggregators/glovo\" ",
-        "{label}"
+        "18",
+        "{18}"
       ],
-      "repeat_template": "NAV",
+      "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:54"
+      "evidence": "web/components/DashboardSidebar.tsx:36"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1336",
+      "id": "web/components/DashboardSidebar.tsx:1126",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2521,27 +2498,63 @@
         "/pnl"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 55,
-      "kind": "Link",
-      "displayed_kpi_definition": "Link",
+      "line": 36,
+      "kind": "ChevronDown",
+      "displayed_kpi_definition": "ChevronDown",
+      "props": {},
+      "bindings": [
+        "14",
+        "{14}"
+      ],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/DashboardSidebar.tsx:36"
+    },
+    {
+      "id": "web/components/DashboardSidebar.tsx:1282",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl"
+      ],
+      "component": "web/components/DashboardSidebar.tsx",
+      "line": 40,
+      "kind": "a",
+      "displayed_kpi_definition": "a",
       "props": {
-        "href": "{target}",
-        "aria-label": "{label}"
+        "href": "{index ? \"/menu?tab=\" + index : \"/menu\"}"
       },
       "bindings": [
-        "target",
-        "false",
-        "label",
-        "href === activeHref ? \"page\" : undefined",
-        "href === activeHref ? \"nav-item active\" : \"nav-item\"",
-        "{target}"
+        "name",
+        "index ? \"/menu?tab=\" + index : \"/menu\"",
+        "{name}",
+        "{index ? \"/menu?tab=\" + index : \"/menu\"}"
       ],
-      "repeat_template": "NAV",
+      "repeat_template": "screens",
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:55"
+      "evidence": "web/components/DashboardSidebar.tsx:40"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1625",
+      "id": "web/components/DashboardSidebar.tsx:1691",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2568,19 +2581,52 @@
       ],
       "component": "web/components/DashboardSidebar.tsx",
       "line": 62,
-      "kind": "Icon",
-      "displayed_kpi_definition": "Icon",
+      "kind": "MenuNavigation",
+      "displayed_kpi_definition": "MenuNavigation",
       "props": {},
-      "bindings": [
-        "18",
-        "{18}"
-      ],
-      "repeat_template": "NAV",
+      "bindings": [],
+      "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
       "evidence": "web/components/DashboardSidebar.tsx:62"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:1750",
+      "id": "web/components/DashboardSidebar.tsx:1755",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl"
+      ],
+      "component": "web/components/DashboardSidebar.tsx",
+      "line": 64,
+      "kind": "SidebarBrand",
+      "displayed_kpi_definition": "SidebarBrand",
+      "props": {},
+      "bindings": [],
+      "repeat_template": null,
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/DashboardSidebar.tsx:64"
+    },
+    {
+      "id": "web/components/DashboardSidebar.tsx:1779",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2607,26 +2653,18 @@
       ],
       "component": "web/components/DashboardSidebar.tsx",
       "line": 66,
-      "kind": "Link",
-      "displayed_kpi_definition": "Glovo · Аналітика брендів",
-      "props": {
-        "href": "\"/aggregators/glovo\"",
-        "aria-label": "\"Агрегатори → Glovo · Аналітика брендів\""
-      },
+      "kind": "nav",
+      "displayed_kpi_definition": "nav",
+      "props": {},
       "bindings": [
-        "false",
-        "activeHref === \"/aggregators/glovo\" ? \"page\" : undefined",
-        "activeHref === \"/aggregators/glovo\" ? \"nav-item nav-child active\" : \"nav-item nav-child\"",
-        "{false}",
-        "{activeHref === \"/aggregators/glovo\" ? \"page\" : undefined}",
-        "{activeHref === \"/aggregators/glovo\" ? \"nav-item nav-child active\" : \"nav-item nav-child\"}"
+        "NAV.map(([label, Icon, href]) => { const target = lfl ? `${href}${href.includes(\"?\") ? \"&\" : \"?\"}lfl=1` : href; return ( <Fragment key={label}> <Link href={target} prefetch={false}"
       ],
-      "repeat_template": "NAV",
+      "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
       "evidence": "web/components/DashboardSidebar.tsx:66"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:2150",
+      "id": "web/components/DashboardSidebar.tsx:1972",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2653,6 +2691,214 @@
       ],
       "component": "web/components/DashboardSidebar.tsx",
       "line": 73,
+      "kind": "Fragment",
+      "displayed_kpi_definition": "Fragment",
+      "props": {},
+      "bindings": [
+        "label",
+        "href === \"/locations\" && <MenuNavigation />",
+        "href === \"/aggregators\" && ( <Link href=\"/aggregators/glovo\" prefetch={false} aria-label=\"Агрегатори → Glovo · Аналітика брендів\" aria-current={activeHref === \"/aggregators/glovo\" ",
+        "{label}"
+      ],
+      "repeat_template": "NAV",
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/DashboardSidebar.tsx:73"
+    },
+    {
+      "id": "web/components/DashboardSidebar.tsx:2009",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl"
+      ],
+      "component": "web/components/DashboardSidebar.tsx",
+      "line": 74,
+      "kind": "Link",
+      "displayed_kpi_definition": "Link",
+      "props": {
+        "href": "{target}",
+        "aria-label": "{label}"
+      },
+      "bindings": [
+        "target",
+        "false",
+        "label",
+        "href === activeHref ? \"page\" : undefined",
+        "href === activeHref ? \"nav-item active\" : \"nav-item\"",
+        "{target}"
+      ],
+      "repeat_template": "NAV",
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/DashboardSidebar.tsx:74"
+    },
+    {
+      "id": "web/components/DashboardSidebar.tsx:2298",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl"
+      ],
+      "component": "web/components/DashboardSidebar.tsx",
+      "line": 81,
+      "kind": "Icon",
+      "displayed_kpi_definition": "Icon",
+      "props": {},
+      "bindings": [
+        "18",
+        "{18}"
+      ],
+      "repeat_template": "NAV",
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/DashboardSidebar.tsx:81"
+    },
+    {
+      "id": "web/components/DashboardSidebar.tsx:2403",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl"
+      ],
+      "component": "web/components/DashboardSidebar.tsx",
+      "line": 84,
+      "kind": "MenuNavigation",
+      "displayed_kpi_definition": "MenuNavigation",
+      "props": {},
+      "bindings": [],
+      "repeat_template": "NAV",
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/DashboardSidebar.tsx:84"
+    },
+    {
+      "id": "web/components/DashboardSidebar.tsx:2483",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl"
+      ],
+      "component": "web/components/DashboardSidebar.tsx",
+      "line": 86,
+      "kind": "Link",
+      "displayed_kpi_definition": "Glovo · Аналітика брендів",
+      "props": {
+        "href": "\"/aggregators/glovo\"",
+        "aria-label": "\"Агрегатори → Glovo · Аналітика брендів\""
+      },
+      "bindings": [
+        "false",
+        "activeHref === \"/aggregators/glovo\" ? \"page\" : undefined",
+        "activeHref === \"/aggregators/glovo\" ? \"nav-item nav-child active\" : \"nav-item nav-child\"",
+        "{false}",
+        "{activeHref === \"/aggregators/glovo\" ? \"page\" : undefined}",
+        "{activeHref === \"/aggregators/glovo\" ? \"nav-item nav-child active\" : \"nav-item nav-child\"}"
+      ],
+      "repeat_template": "NAV",
+      "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
+      "evidence": "web/components/DashboardSidebar.tsx:86"
+    },
+    {
+      "id": "web/components/DashboardSidebar.tsx:2883",
+      "paths": [
+        "/aggregators/glovo",
+        "/aggregators",
+        "/delivery",
+        "/digital/ads",
+        "/digital/app",
+        "/digital/audience",
+        "/digital/channels",
+        "/digital/commerce",
+        "/digital/funnel",
+        "/digital/local",
+        "/digital",
+        "/digital/seo",
+        "/digital/site",
+        "/digital/social",
+        "/digital/tracking",
+        "/dynamics",
+        "/explorer",
+        "/insights",
+        "/locations",
+        "/operating",
+        "/",
+        "/pnl"
+      ],
+      "component": "web/components/DashboardSidebar.tsx",
+      "line": 93,
       "kind": "BarChart3",
       "displayed_kpi_definition": "BarChart3",
       "props": {},
@@ -2662,10 +2908,10 @@
       ],
       "repeat_template": "NAV",
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:73"
+      "evidence": "web/components/DashboardSidebar.tsx:93"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:2328",
+      "id": "web/components/DashboardSidebar.tsx:3061",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2691,7 +2937,7 @@
         "/pnl"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 82,
+      "line": 102,
       "kind": "div",
       "displayed_kpi_definition": "div",
       "props": {},
@@ -2701,10 +2947,10 @@
       ],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:82"
+      "evidence": "web/components/DashboardSidebar.tsx:102"
     },
     {
-      "id": "web/components/DashboardSidebar.tsx:2369",
+      "id": "web/components/DashboardSidebar.tsx:3102",
       "paths": [
         "/aggregators/glovo",
         "/aggregators",
@@ -2730,14 +2976,14 @@
         "/pnl"
       ],
       "component": "web/components/DashboardSidebar.tsx",
-      "line": 83,
+      "line": 103,
       "kind": "span",
       "displayed_kpi_definition": "span",
       "props": {},
       "bindings": [],
       "repeat_template": null,
       "lineage_scope": "INHERIT_ROUTE_CANDIDATES_NOT_PROVEN_PER_METRIC",
-      "evidence": "web/components/DashboardSidebar.tsx:83"
+      "evidence": "web/components/DashboardSidebar.tsx:103"
     },
     {
       "id": "web/components/NavigationFeedback.tsx:2554",

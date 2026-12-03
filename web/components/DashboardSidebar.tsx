@@ -9,10 +9,12 @@ import {
   Network,
   PackageSearch,
   Sparkles,
-  Truck
+  Truck, Utensils, ChevronDown
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SidebarBrand } from "@/components/SidebarBrand";
+
+import { screens } from "@/commercial/screens";
 
 const NAV: Array<[string, LucideIcon, string]> = [
   ["Оперативне керування", Sparkles, "/operating"],
@@ -26,6 +28,21 @@ const NAV: Array<[string, LucideIcon, string]> = [
   ["Data Explorer", PackageSearch, "/explorer"],
   ["Insights", Sparkles, "/insights"]
 ];
+
+function MenuNavigation({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <details className={mobile ? "menu-nav mobile-menu-nav" : "menu-nav"}>
+      <summary className="nav-item" aria-label="МЕНЮ" title="МЕНЮ">
+        <Utensils size={18} /> МЕНЮ <ChevronDown size={14} className="menu-chevron" />
+      </summary>
+      <div className="menu-children">
+        {screens.map((name, index) => (
+          <a key={name} href={index ? "/menu?tab=" + index : "/menu"} className="nav-item nav-child">{name}</a>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 type DashboardSidebarProps = {
   activeHref: string;
@@ -41,6 +58,8 @@ export function DashboardSidebar({
   statusDetail
 }: DashboardSidebarProps) {
   return (
+    <>
+    <MenuNavigation mobile />
     <aside className="sidebar">
       <SidebarBrand />
 
@@ -62,6 +81,7 @@ export function DashboardSidebar({
                 <Icon size={18} />
                 {label}
               </Link>
+              {href === "/locations" && <MenuNavigation />}
               {href === "/aggregators" && (
                 <Link
                   href="/aggregators/glovo"
@@ -85,5 +105,6 @@ export function DashboardSidebar({
         <small>{statusDetail}</small>
       </div>
     </aside>
+    </>
   );
 }
