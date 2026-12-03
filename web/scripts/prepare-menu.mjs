@@ -1,11 +1,10 @@
 import { createHash, sign } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { gunzipSync } from "node:zlib";
 import { build } from "esbuild";
 import postcss from "postcss";
 import tailwind from "tailwindcss";
 
-const driveFile = "1gEUwp096MIxShiZDhc9eVUdXmH3Q4-sV";
+const spreadsheetId = "1BAEe25JwdNKqLynPO9hlJ7lKUYY-Wz8znKyogyAAJtI";
 const tokenUrl = "https://oauth2.googleapis.com/token";
 const checksums = JSON.parse(await readFile(new URL("../commercial/snapshot-checksums.json", import.meta.url)));
 const snapshotDir = new URL("../menu-snapshot/", import.meta.url);
@@ -16,17 +15,29 @@ async function downloadSnapshot() {
   const encode = obj => Buffer.from(JSON.stringify(obj)).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
   const claims = { iss: account.client_email, aud: tokenUrl, iat: now, exp: now + 300,
-    scope: "https://www.googleapis.com/auth/drive.readonly" };
+    scope: "https://www.googleapis.com/auth/spreadsheets.readonly" };
   const payload = encode({ alg: "RS256", typ: "JWT" }) + "." + encode(claims);
   const assertion = payload + "." + sign("RSA-SHA256", Buffer.from(payload), account.private_key).toString("base64url");
   const auth = await fetch(tokenUrl, { method: "POST", redirect: "error", signal: AbortSignal.timeout(20000),
     body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }) });
   if (!auth.ok) throw new Error("Google reader authentication failed (" + auth.status + ")");
   const { access_token } = await auth.json();
-  const data = await fetch("https://www.googleapis.com/drive/v3/files/" + driveFile + "?alt=media",
-    { redirect: "error", headers: { Authorization: "Bearer " + access_token }, signal: AbortSignal.timeout(90000) });
-  if (!data.ok) throw new Error("Private menu snapshot download failed (" + data.status + ")");
-  return JSON.parse(gunzipSync(Buffer.from(await data.arrayBuffer()), { maxOutputLength: 32 * 1024 * 1024 }));
+  const pack = {};
+  for (const [index, name] of Object.keys(checksums).entries()) {
+    const column = String.fromCharCode(65 + index);
+    const range = encodeURIComponent("Snapshot!" + column + "1:" + column + "100");
+    const url = "https://sheets.googleapis.com/v4/spreadsheets/" + spreadsheetId + "/values/" + range;
+    const response = await fetch(url + "?majorDimension=COLUMNS", {
+      redirect: "error", headers: { Authorization: "Bearer " + access_token }, signal: AbortSignal.timeout(30000)
+    });
+    if (!response.ok) throw new Error("Private snapshot sheet read failed (" + response.status + ")");
+    const [filename, digest, ...chunks] = (await response.json()).values[0];
+    if (filename !== name || digest !== checksums[name] || !chunks.every(value => typeof value === "string" && value.startsWith("v"))) {
+      throw new Error("Invalid snapshot column: " + column);
+    }
+    pack[name] = chunks.map(value => value.slice(1)).join("");
+  }
+  return pack;
 }
 
 async function prepareSnapshot() {
