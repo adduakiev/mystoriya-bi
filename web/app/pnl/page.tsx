@@ -232,7 +232,7 @@ export default async function PnlPage({
         activeHref="/pnl"
         lfl={false}
         statusTitle="P&L · знімок даних"
-        statusDetail="Факт / План / 2025 · Січ–Вер 2026"
+        statusDetail="Факт / План / 2025 · Січ–Жов 2026"
       />
 
       <section className="workspace">
@@ -275,14 +275,14 @@ export default async function PnlPage({
           </label>
           <button type="submit" className="apply-filter">Застосувати</button>
           <a href="/pnl" className="clear-filter">Весь період</a>
-          <div className="pnl-filter-meta">Знімок даних · по вересень 2026</div>
+          <div className="pnl-filter-meta">Знімок даних · по жовтень 2026</div>
         </form>
 
         {!data.meta.comparisonAvailable&&<p className="pnl-filter-meta" role="note">
-          Порівняння з 2025 недоступне: у джерелі немає вересня 2025. Для YoY оберіть період до серпня.
+          Порівняння з 2025 недоступне: у джерелі немає даних за вересень–жовтень 2025. Для YoY оберіть період до серпня.
         </p>}
         <p className="pnl-filter-meta" role="note">
-          Січень–серпень збережено зі знімка 14.10; вересень додано 17.11. Історичні перерахунки джерела ще не застосовані.
+          Січень–серпень збережено зі знімка 14.10; вересень додано 17.11, жовтень — 10.12. Комісію за жовтень взято з деталізації Glovo, Bolt і Loco. Історичні перерахунки джерела ще не застосовані.
           Комісія агрегаторів у цьому звіті врахована один раз в OPEX; у джерелі — у собівартості.
         </p>
 

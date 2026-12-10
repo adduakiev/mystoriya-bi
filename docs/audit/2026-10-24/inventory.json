@@ -17521,7 +17521,7 @@
       "component": "web/app/pnl/page.tsx",
       "line": 255,
       "kind": "form",
-      "displayed_kpi_definition": "Період Від До Застосувати Весь період Знімок даних · по вересень 2026",
+      "displayed_kpi_definition": "Період Від До Застосувати Весь період Знімок даних · по жовтень 2026",
       "props": {
         "action": "\"/pnl\"",
         "method": "\"get\""
@@ -17658,7 +17658,7 @@
       "component": "web/app/pnl/page.tsx",
       "line": 278,
       "kind": "div",
-      "displayed_kpi_definition": "Знімок даних · по вересень 2026",
+      "displayed_kpi_definition": "Знімок даних · по жовтень 2026",
       "props": {},
       "bindings": [],
       "repeat_template": null,
@@ -17666,14 +17666,14 @@
       "evidence": "web/app/pnl/page.tsx:278"
     },
     {
-      "id": "web/app/pnl/page.tsx:8580",
+      "id": "web/app/pnl/page.tsx:8579",
       "paths": [
         "/pnl"
       ],
       "component": "web/app/pnl/page.tsx",
       "line": 281,
       "kind": "p",
-      "displayed_kpi_definition": "Порівняння з 2025 недоступне: у джерелі немає вересня 2025. Для YoY оберіть період до серпня.",
+      "displayed_kpi_definition": "Порівняння з 2025 недоступне: у джерелі немає даних за вересень–жовтень 2025. Для YoY оберіть період до серпня.",
       "props": {},
       "bindings": [],
       "repeat_template": null,
@@ -17681,14 +17681,14 @@
       "evidence": "web/app/pnl/page.tsx:281"
     },
     {
-      "id": "web/app/pnl/page.tsx:8750",
+      "id": "web/app/pnl/page.tsx:8767",
       "paths": [
         "/pnl"
       ],
       "component": "web/app/pnl/page.tsx",
       "line": 284,
       "kind": "p",
-      "displayed_kpi_definition": "Січень–серпень збережено зі знімка 14.10; вересень додано 17.11. Історичні перерахунки джерела ще не застосовані. Комісія агрегаторів у цьому звіті врахована один раз в OPEX; у дже",
+      "displayed_kpi_definition": "Січень–серпень збережено зі знімка 14.10; вересень додано 17.11, жовтень — 10.12. Комісію за жовтень взято з деталізації Glovo, Bolt і Loco. Історичні перерахунки джерела ще не зас",
       "props": {},
       "bindings": [],
       "repeat_template": null,
@@ -17696,7 +17696,7 @@
       "evidence": "web/app/pnl/page.tsx:284"
     },
     {
-      "id": "web/app/pnl/page.tsx:9039",
+      "id": "web/app/pnl/page.tsx:9132",
       "paths": [
         "/pnl"
       ],
@@ -17711,7 +17711,7 @@
       "evidence": "web/app/pnl/page.tsx:289"
     },
     {
-      "id": "web/app/pnl/page.tsx:9084",
+      "id": "web/app/pnl/page.tsx:9177",
       "paths": [
         "/pnl"
       ],
@@ -17735,7 +17735,7 @@
       "evidence": "web/app/pnl/page.tsx:290"
     },
     {
-      "id": "web/app/pnl/page.tsx:9221",
+      "id": "web/app/pnl/page.tsx:9314",
       "paths": [
         "/pnl"
       ],
@@ -17759,7 +17759,7 @@
       "evidence": "web/app/pnl/page.tsx:291"
     },
     {
-      "id": "web/app/pnl/page.tsx:9364",
+      "id": "web/app/pnl/page.tsx:9457",
       "paths": [
         "/pnl"
       ],
@@ -17783,7 +17783,7 @@
       "evidence": "web/app/pnl/page.tsx:292"
     },
     {
-      "id": "web/app/pnl/page.tsx:9513",
+      "id": "web/app/pnl/page.tsx:9606",
       "paths": [
         "/pnl"
       ],
@@ -17807,7 +17807,7 @@
       "evidence": "web/app/pnl/page.tsx:293"
     },
     {
-      "id": "web/app/pnl/page.tsx:9714",
+      "id": "web/app/pnl/page.tsx:9807",
       "paths": [
         "/pnl"
       ],
@@ -17831,7 +17831,7 @@
       "evidence": "web/app/pnl/page.tsx:294"
     },
     {
-      "id": "web/app/pnl/page.tsx:9860",
+      "id": "web/app/pnl/page.tsx:9953",
       "paths": [
         "/pnl"
       ],
@@ -17855,7 +17855,7 @@
       "evidence": "web/app/pnl/page.tsx:295"
     },
     {
-      "id": "web/app/pnl/page.tsx:10086",
+      "id": "web/app/pnl/page.tsx:10179",
       "paths": [
         "/pnl"
       ],
@@ -17876,7 +17876,7 @@
       "evidence": "web/app/pnl/page.tsx:299"
     },
     {
-      "id": "web/app/pnl/page.tsx:10200",
+      "id": "web/app/pnl/page.tsx:10293",
       "paths": [
         "/pnl"
       ],
@@ -17897,7 +17897,7 @@
       "evidence": "web/app/pnl/page.tsx:300"
     },
     {
-      "id": "web/app/pnl/page.tsx:10334",
+      "id": "web/app/pnl/page.tsx:10427",
       "paths": [
         "/pnl"
       ],
@@ -17918,7 +17918,7 @@
       "evidence": "web/app/pnl/page.tsx:301"
     },
     {
-      "id": "web/app/pnl/page.tsx:10482",
+      "id": "web/app/pnl/page.tsx:10575",
       "paths": [
         "/pnl"
       ],
@@ -17939,7 +17939,7 @@
       "evidence": "web/app/pnl/page.tsx:302"
     },
     {
-      "id": "web/app/pnl/page.tsx:10612",
+      "id": "web/app/pnl/page.tsx:10705",
       "paths": [
         "/pnl"
       ],
@@ -17960,7 +17960,7 @@
       "evidence": "web/app/pnl/page.tsx:303"
     },
     {
-      "id": "web/app/pnl/page.tsx:10748",
+      "id": "web/app/pnl/page.tsx:10841",
       "paths": [
         "/pnl"
       ],
@@ -17981,7 +17981,7 @@
       "evidence": "web/app/pnl/page.tsx:304"
     },
     {
-      "id": "web/app/pnl/page.tsx:10956",
+      "id": "web/app/pnl/page.tsx:11049",
       "paths": [
         "/pnl"
       ],
@@ -18005,7 +18005,7 @@
       "evidence": "web/app/pnl/page.tsx:308"
     },
     {
-      "id": "web/app/pnl/page.tsx:11165",
+      "id": "web/app/pnl/page.tsx:11258",
       "paths": [
         "/pnl"
       ],
@@ -18029,7 +18029,7 @@
       "evidence": "web/app/pnl/page.tsx:315"
     },
     {
-      "id": "web/app/pnl/page.tsx:11681",
+      "id": "web/app/pnl/page.tsx:11774",
       "paths": [
         "/pnl"
       ],
@@ -18046,7 +18046,7 @@
       "evidence": "web/app/pnl/page.tsx:331"
     },
     {
-      "id": "web/app/pnl/page.tsx:11773",
+      "id": "web/app/pnl/page.tsx:11866",
       "paths": [
         "/pnl"
       ],
@@ -18064,7 +18064,7 @@
       "evidence": "web/app/pnl/page.tsx:333"
     },
     {
-      "id": "web/app/pnl/page.tsx:12168",
+      "id": "web/app/pnl/page.tsx:12261",
       "paths": [
         "/pnl"
       ],
@@ -18088,7 +18088,7 @@
       "evidence": "web/app/pnl/page.tsx:345"
     },
     {
-      "id": "web/app/pnl/page.tsx:12318",
+      "id": "web/app/pnl/page.tsx:12411",
       "paths": [
         "/pnl"
       ],
@@ -18112,7 +18112,7 @@
       "evidence": "web/app/pnl/page.tsx:346"
     },
     {
-      "id": "web/app/pnl/page.tsx:12492",
+      "id": "web/app/pnl/page.tsx:12585",
       "paths": [
         "/pnl"
       ],
@@ -18136,7 +18136,7 @@
       "evidence": "web/app/pnl/page.tsx:347"
     },
     {
-      "id": "web/app/pnl/page.tsx:12688",
+      "id": "web/app/pnl/page.tsx:12781",
       "paths": [
         "/pnl"
       ],
@@ -18160,7 +18160,7 @@
       "evidence": "web/app/pnl/page.tsx:348"
     },
     {
-      "id": "web/app/pnl/page.tsx:12896",
+      "id": "web/app/pnl/page.tsx:12989",
       "paths": [
         "/pnl"
       ],
@@ -18184,7 +18184,7 @@
       "evidence": "web/app/pnl/page.tsx:349"
     },
     {
-      "id": "web/app/pnl/page.tsx:13377",
+      "id": "web/app/pnl/page.tsx:13470",
       "paths": [
         "/pnl"
       ],
@@ -18199,7 +18199,7 @@
       "evidence": "web/app/pnl/page.tsx:358"
     },
     {
-      "id": "web/app/pnl/page.tsx:13526",
+      "id": "web/app/pnl/page.tsx:13619",
       "paths": [
         "/pnl"
       ],

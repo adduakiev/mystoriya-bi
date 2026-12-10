@@ -4,9 +4,9 @@ import {
   type PnlSeriesKey
 } from "@/lib/data/pnl-source";
 
-export const PNL_MONTHS = ["Січ","Лют","Бер","Кві","Тра","Чер","Лип","Сер","Вер"] as const;
+export const PNL_MONTHS = ["Січ","Лют","Бер","Кві","Тра","Чер","Лип","Сер","Вер","Жов"] as const;
 export const PNL_MONTHS_LONG = [
-  "Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень"
+  "Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень"
 ] as const;
 
 type Getter = (code: string) => number;
@@ -56,12 +56,16 @@ function safe(value:number|null|undefined){
 }
 
 function sourceValue(code:string,key:PnlSeriesKey,monthIndex:number){
+  // October actual commission is itemized by platform in AZ17:AZ19. AZ16 uses the budget rate.
+  if (code === "commission_total" && key === "fact2026" && monthIndex === 9) {
+    return ["commission_glovo", "commission_bolt", "commission_loco"].reduce((sum, item) => sum + safe(PNL_SOURCE[item][key][monthIndex]), 0);
+  }
   return safe(PNL_SOURCE[code]?.[key]?.[monthIndex]);
 }
 
 function sourceRange(code:string,key:PnlSeriesKey,startMonth:number,endMonth:number){
   const series=PNL_SOURCE[code]?.[key]??[];
-  return series.slice(startMonth,endMonth+1).reduce<number>((sum,value)=>sum+safe(value),0);
+  return series.slice(startMonth,endMonth+1).reduce<number>((sum,_,offset)=>sum+sourceValue(code,key,startMonth+offset),0);
 }
 
 function calculate(get:Getter):PnlCalculated{
