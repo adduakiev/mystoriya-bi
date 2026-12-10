@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { NavigationFeedback } from "@/components/NavigationFeedback";
 import "./globals.css";
+import "../components/bi-navigation.css";
 
-const officialBrandIcon = "https://myastoriya.com.ua/frontend/myastoriya/dist/images/logo.png";
+const officialBrandIcon = "/myastoriya-mark.png";
 
 const description =
   "BI Control Center М'ЯСТОРІЯ: оборот, чеки, середній чек, націнка, доставка, агрегатори, заклади, LFL, динаміка та автоматичні insights.";

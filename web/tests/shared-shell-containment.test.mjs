@@ -8,8 +8,7 @@ const css = fs.readFileSync(new URL('../app/globals.css', import.meta.url), 'utf
 
 // Bounded source contracts, NOT a CSS layout engine or viewport PASS.
 function assertContainment(styles) {
-  assert.match(styles, /\.shell\s*\{[^}]*grid-template-columns:\s*230px minmax\(0,\s*1fr\);/);
-  assert.match(styles, /@media\s*\(max-width:\s*1100px\)\s*\{\s*\.shell\s*\{\s*grid-template-columns:\s*74px minmax\(0,\s*1fr\);/);
+  assert.match(styles, /\.shell\s*\{[^}]*grid-template-columns:\s*auto minmax\(0,\s*1fr\);/);
   assert.match(styles, /\.workspace\s*\{[^}]*min-width:\s*0;/);
 }
 
@@ -18,8 +17,7 @@ test('shared shell: shrinkable tracks and grid item, with independent failure co
   const baseline = baselineShellCss(css);
   assert.throws(() => assertContainment(baseline), {code: 'ERR_ASSERTION'});
   for (const [fixed, old] of [
-    ['230px minmax(0, 1fr)', '230px 1fr'],
-    ['74px minmax(0, 1fr)', '74px 1fr'],
+    ['auto minmax(0, 1fr)', 'auto 1fr'],
     ['.workspace { min-width: 0; ', '.workspace { '],
   ]) assert.throws(() => assertContainment(css.replace(fixed, old)), {code: 'ERR_ASSERTION'});
   assert.throws(() => baselineShellCss(baseline), /Expected exactly one/);
@@ -29,7 +27,7 @@ test('containment preserves workspace bounds, mobile sidebar and internal scroll
   const workspace = css.match(/\.workspace\s*\{([^}]+)\}/)[1];
   for (const rule of ['padding: 28px 32px 42px;', 'max-width: 1650px;', 'width: 100%;', 'margin: 0 auto;'])
     assert.ok(workspace.includes(rule), rule);
-  assert.match(css, /@media \(max-width: 720px\)\s*\{\s*\.shell \{ display: block; \}\s*\.sidebar \{ display: none; \}\s*\.workspace \{ padding: 20px 14px; \}/);
+  assert.match(css, /@media \(max-width: 720px\)\s*\{\s*\.shell \{ display: block; \}\s*\.workspace \{ padding: 20px 14px; \}/);
   for (const {wrapper, table} of shellCases) {
     assert.match(css, new RegExp(`\\.${wrapper}\\s*\\{[^}]*overflow-x: auto;`));
     assert.match(css, new RegExp(`\\.${table}\\s*\\{[^}]*min-width: ${table === 'delivery-table' ? 1220 : 1050}px;`));

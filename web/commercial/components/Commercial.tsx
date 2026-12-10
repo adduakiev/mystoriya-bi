@@ -1,4 +1,5 @@
 "use client";
+import { BiNavigation } from "@/components/BiNavigation";
 import { MetricHelp } from "./MetricHelp";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -6,7 +7,6 @@ import {
   ArrowDownToLine,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Bookmark,
   ChartNoAxesCombined,
   Check,
@@ -17,15 +17,10 @@ import {
   Clock3,
   Filter,
   Layers3,
-  LayoutDashboard,
   MapPin,
-  Menu as MenuIcon,
   RotateCcw,
   Settings2,
-  ShoppingBag,
-  SlidersHorizontal,
   Upload,
-  Utensils,
   X,
 } from "lucide-react";
 import {
@@ -51,14 +46,7 @@ import {SiteImport} from "./SiteImport";
 import {matchSite,type SiteRow,type Assignment} from "../lib/site-import";
 import { structures, structureNotes, type Structure } from "../lib/taxonomy";
 import { CustomCatalog, storageKey, type Assignments } from "./CustomCatalog";
-const icons = [
-    LayoutDashboard,
-    MapPin,
-    ShoppingBag,
-    Utensils,
-    SlidersHorizontal,
-  ],
-  fmt = (n: number | null) => format(n, 0);
+const fmt = (n: number | null) => format(n, 0);
 type Receipt = {
   charge: (number | null)[];
   id: string;
@@ -105,7 +93,6 @@ export default function Commercial() {
     [drawer, setDrawer] = useState<Receipt | null>(null),
     [ratesOpen, setRatesOpen] = useState(false),
     [selOpen, setSelOpen] = useState(true),
-    [mobile, setMobile] = useState(false),
     [drag, setDrag] = useState(false),
     [base, setBase] = useState<{
       s: State;
@@ -300,7 +287,6 @@ export default function Commercial() {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setFacet(null);
-        setMobile(false);
         setRatesOpen(false);
       }
     };
@@ -335,7 +321,6 @@ export default function Commercial() {
   const show = (i: number) => {
     push({ ...s, screen: i });
     setFacet(null);
-    setMobile(false);
   };
   const reset = () => {
     push({
@@ -428,66 +413,16 @@ export default function Commercial() {
           Відпустіть файл Syrve для імпорту
         </div>
       )}
-      <aside className={"sidebar " + (mobile ? "isopen" : "")}>
-        <a className="brand" href="/">
-          <img src="/myastoriya-mark.png" alt="" />
-          <div>
-            <strong>МʼЯСТОРІЯ</strong>
-            <small>CONTROL CENTER</small>
-          </div>
-        </a>
-        <div className="source">
-          <i />
-          <div>
-            <b>
-              {ready
-                ? "Дані по " + span[1].split("-").reverse().join(".")
-                : "Завантаження"}
-            </b>
-            <small>{source.current || "Syrve"}</small>
-          </div>
+      <BiNavigation activeHref="/menu" menuScreen={s.screen} onMenuScreen={show} status={
+        <div className="bi-menu-status">
+          <b>{ready ? "Дані по " + span[1].split("-").reverse().join(".") : busy ? "Завантаження" : "Статус даних недоступний"}</b>
+          <small>{source.current || "Syrve"}</small>
         </div>
-        <details open className="report-navigation"><summary className="navlabel"><Utensils size={15} /> МЕНЮ <ChevronDown size={14} /></summary>
-        <nav>
-          {screens.map((n, i) => {
-            const Icon = icons[i];
-            return (
-              <button
-                key={n}
-                className={s.screen === i ? "active" : ""}
-                aria-current={s.screen === i ? "page" : undefined}
-                onClick={() => show(i)}
-              >
-                <Icon size={17} />
-                {n}
-              </button>
-            );
-          })}
-        </nav>
-        </details>
-        <a className="return" href="/">
-          <ArrowUpRight size={16} />
-          Основний BI
-        </a>
-      </aside>
-      {mobile && (
-        <button
-          className="backdrop"
-          aria-label="Закрити меню"
-          onClick={() => setMobile(false)}
-        />
-      )}
+      } />
       <main className="workspace">
         <header className="topbar">
           <div>
             <div className="eyebrow">
-              <button
-                className="mobilemenu icon"
-                aria-label="Меню"
-                onClick={() => setMobile(true)}
-              >
-                <MenuIcon size={18} />
-              </button>
               КОМЕРЦІЙНА АНАЛІТИКА <span> / </span> SYRVE
             </div>
             <h1>{screens[s.screen]}</h1>
@@ -952,6 +887,7 @@ export default function Commercial() {
         )}
       </main>
       <dialog
+        className="receipt-dialog"
         ref={dialog}
         onCancel={() => setDrawer(null)}
         onClick={(e) => {

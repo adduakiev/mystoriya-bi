@@ -29,35 +29,62 @@ function captureLinks() {
   return {links, Link};
 }
 
-const sidebarRoutes = ["/operating", "/", "/delivery", "/aggregators", "/aggregators/glovo", "/locations",
+const sidebarRoutes = ["/", "/operating", "/delivery", "/aggregators", "/aggregators/glovo", "/locations",
   "/dynamics", "/pnl", "/digital", "/explorer", "/insights"];
+const menuRoutes = ["/menu", "/menu?tab=1", "/menu?tab=2", "/menu?tab=3", "/menu?tab=4"];
+
+function loadSidebar(Link) {
+  return loadTsx("../components/BiNavigation.tsx", {
+    "next/link": {default: Link},
+    "@/commercial/screens": loadTsx("../commercial/screens.ts")
+  });
+}
 
 for (const lfl of [false, true]) {
-  test(`every sidebar route disables prefetch and preserves navigation (LFL=${lfl})`, () => {
+  test(`sidebar routes preserve prefetch and provide one list of applicable links (LFL=${lfl})`, () => {
     const {links, Link} = captureLinks();
+    const navigation = loadSidebar(Link);
     const {DashboardSidebar} = loadTsx("../components/DashboardSidebar.tsx", {
-      "next/link": {default: Link},
-      "@/commercial/screens": loadTsx("../commercial/screens.ts"),
-      "@/components/SidebarBrand": {SidebarBrand: () => null}
+      "@/components/BiNavigation": navigation,
+      "@/components/SidebarBrand": {SidebarBrand: () => createElement("span", null, "Fixture sales status")}
     });
     for (const activeHref of sidebarRoutes) {
       links.length = 0;
       const html = renderToStaticMarkup(createElement(DashboardSidebar, {
-        activeHref, lfl, statusTitle: "Fixture", statusDetail: "Fixture"
+        activeHref, lfl, statusTitle: "Fixture", statusDetail: "Fixture route status"
       }));
-      for (const target of ["/menu", "/menu?tab=1", "/menu?tab=2", "/menu?tab=3", "/menu?tab=4"]) {
-        assert.ok(html.includes('href="' + target + '"'), target);
+      for (const target of menuRoutes) {
+        assert.equal(html.split('href="' + target + '"').length, 2, target);
       }
-      assert.deepEqual(links.map(link => link.href), sidebarRoutes.map(href => lfl && href !== "/aggregators/glovo" ? `${href}?lfl=1` : href));
+      assert.equal(html.split('Fixture sales status').length, 2);
+      assert.equal(html.split('Fixture route status').length, 2);
+      assert.match(html, /<form action="\/api\/auth\/logout" method="post">/);
+      assert.match(html, /src="\/myastoriya-logo.png"/);
+      assert.match(html, /src="\/myastoriya-mark.png"/);
+      const routes = sidebarRoutes.filter(href => href !== "/aggregators/glovo" || activeHref.startsWith("/aggregators"));
+      assert.deepEqual(links.map(link => link.href), routes.map(href => lfl && href !== "/aggregators/glovo" ? `${href}?lfl=1` : href));
       for (const [index, link] of links.entries()) {
         assert.equal(link.prefetch, false, `${link.href} must explicitly disable Next Link prefetch`);
-        const baseClass = sidebarRoutes[index] === "/aggregators/glovo" ? "nav-item nav-child" : "nav-item";
-        assert.equal(link.className, `${baseClass}${sidebarRoutes[index] === activeHref ? " active" : ""}`);
-        assert.equal(link["aria-current"], sidebarRoutes[index] === activeHref ? "page" : undefined);
+        assert.equal(link["aria-current"], routes[index] === activeHref ? "page" : undefined);
+      }
+      if (activeHref === "/aggregators/glovo") {
+        assert.equal(links.find(link => link.href === (lfl ? "/aggregators?lfl=1" : "/aggregators"))["data-parent-active"], true);
       }
     }
   });
 }
+
+test("Pages Router menu keeps a native BI return link and identifies its current screen", () => {
+  const {links, Link} = captureLinks();
+  const {BiNavigation} = loadSidebar(Link);
+  for (const [menuScreen, target] of menuRoutes.entries()) {
+    const html = renderToStaticMarkup(createElement(BiNavigation, {activeHref: "/menu", menuScreen, onMenuScreen() {}}));
+    assert.match(html, /href="\/" title="Основний BI"/);
+    assert.ok(html.includes(`href="${target}" class="bi-nav-item bi-nav-child" aria-current="page"`));
+    assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1);
+    assert.equal(links.length, 0);
+  }
+});
 
 test("Digital overview and every report tab disable prefetch for every active tab", () => {
   const {links, Link} = captureLinks();

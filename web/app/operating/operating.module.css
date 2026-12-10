@@ -1,5 +1,4 @@
-.shell { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: 100vh; }
-.shell :global(.status-dot) { background: #8a94a6; box-shadow: none; }
+.shell { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 100vh; }
 .main { min-width: 0; padding: 32px; max-width: 1600px; }
 .main header { margin-bottom: 24px; }
 .main h1 { font-size: clamp(25px, 3vw, 38px); margin: 6px 0 12px; }
@@ -26,5 +25,6 @@
 .tasks button { padding: 10px 16px; border: 1px solid #8b622f; background: #8b622f; color: white; border-radius: 7px; cursor: pointer; min-height: 44px; }
 .tasks button:disabled { opacity: .55; cursor: not-allowed; }
 .main :is(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid #2368ae; outline-offset: 3px; }
-@media(max-width: 900px) { .shell { grid-template-columns: minmax(0,1fr); }.main { padding: 20px; } }
+@media(max-width: 900px) { .main { padding: 20px; } }
+@media(max-width: 720px) { .shell { display: block; } }
 @media(max-width: 480px) { .main { padding: 14px; }.card { padding: 16px; }.anchorNav a { font-size: 12px; } }
