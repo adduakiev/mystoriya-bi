@@ -1,10 +1,6 @@
-import { LogOut } from "lucide-react";
 import { Suspense } from "react";
 import { AtomicDataSyncControl } from "@/components/AtomicDataSyncControl";
 import { loadSalesDataStatus } from "@/lib/data/source";
-
-const OFFICIAL_MYASTORIYA_LOGO =
-  "https://myastoriya.com.ua/frontend/myastoriya/dist/images/logo.png";
 
 function formatCutoff(value: string | null): string {
   if (!value) return "—";
@@ -57,26 +53,8 @@ export async function SidebarSalesStatus() {
 
 export function SidebarBrand() {
   return (
-    <div className="brand brand-stack">
-      <div className="brand-official">
-        <img
-          src={OFFICIAL_MYASTORIYA_LOGO}
-          alt="М'ЯСТОРІЯ"
-          className="brand-logo-official"
-        />
-        <span>CONTROL CENTER</span>
-      </div>
-
-      <Suspense fallback={<SidebarStatusPending />}>
-        <SidebarSalesStatus />
-      </Suspense>
-
-      <form action="/api/auth/logout" method="post">
-        <button className="logout-button" type="submit" title="Вийти з Control Center">
-          <LogOut size={14} />
-          <span>Вийти</span>
-        </button>
-      </form>
-    </div>
+    <Suspense fallback={<SidebarStatusPending />}>
+      <SidebarSalesStatus />
+    </Suspense>
   );
 }

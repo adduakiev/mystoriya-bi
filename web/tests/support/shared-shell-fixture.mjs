@@ -11,7 +11,7 @@ export function shellFixture(css, {wrapper, table}) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'">
 <style>${css}</style></head><body>
-<main class="shell"><aside class="sidebar"></aside><section class="workspace">
+<main class="shell"><div class="bi-navigation" style="width: 212px"></div><section class="workspace">
 <section class="panel"><div class="${wrapper}"><div class="${table}">Synthetic table</div></div></section>
 </section></main><script>
 const wrapper = document.querySelector('.${wrapper}');
@@ -33,8 +33,7 @@ output.textContent = JSON.stringify(result); document.body.append(output);
 // A counterfactual control, never shipped CSS. Refuse partial/unrecognised fixes.
 export function baselineShellCss(css) {
   const changes = [
-    ['grid-template-columns: 230px minmax(0, 1fr)', 'grid-template-columns: 230px 1fr'],
-    ['grid-template-columns: 74px minmax(0, 1fr)', 'grid-template-columns: 74px 1fr'],
+    ['grid-template-columns: auto minmax(0, 1fr)', 'grid-template-columns: auto 1fr'],
     ['.workspace { min-width: 0; ', '.workspace { '],
   ];
   for (const [fixed, baseline] of changes) {

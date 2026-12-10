@@ -130,7 +130,8 @@ test('actual Glovo server boundary and SSR fail closed without credentials, fixt
   const html=renderToStaticMarkup(await modules('app/aggregators/glovo/page.tsx').default());
   assert.match(html,/Дані Glovo недоступні/);assert.match(html,/role="status"/);
   assert.match(html,/Пропуски не означають нуль/);assert.match(html,/Повторити читання/);
-  assert.doesNotMatch(html,/NaN|Infinity|undefined|<strong[^>]*>0|<form|<iframe|gviz|SYNTHETIC/);
+  const withoutLogout = html.replace(/<form action="\/api\/auth\/logout" method="post">[\s\S]*?<\/form>/, '');
+  assert.doesNotMatch(withoutLogout,/NaN|Infinity|undefined|<strong[^>]*>0|<form|<iframe|gviz|SYNTHETIC/);
   assert.doesNotMatch(html,/Бренди × місяці|data-month=/);
   const boundary=fs.readFileSync(new URL('../lib/data/glovo-source.ts',import.meta.url),'utf8');
   assert.match(boundary,/^import "server-only";/);assert.match(boundary,/process\.env\.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON/);
@@ -147,9 +148,11 @@ test('child navigation is discoverable, accessible when collapsed and does not p
     const html = renderToStaticMarkup(Sidebar({activeHref, lfl:true, statusTitle:'TEST', statusDetail:'TEST'}));
     const links = html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g);
     const child = links.find(link => link.includes('href="/aggregators/glovo"'));
-    assert.ok(child);
-    assert.match(child, /aria-label="Агрегатори → Glovo · Аналітика брендів"/);
-    assert.equal(child.includes('aria-current="page"'), activeHref === '/aggregators/glovo');
+    assert.equal(Boolean(child), activeHref.startsWith('/aggregators'));
+    if (child) {
+      assert.match(child, /aria-label="Агрегатори → Glovo · Аналітика брендів"/);
+      assert.equal(child.includes('aria-current="page"'), activeHref === '/aggregators/glovo');
+    }
     assert.match(html, /href="\/aggregators\?lfl=1"/);
   }
   const h = previewHarness();
