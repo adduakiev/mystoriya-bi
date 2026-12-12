@@ -45,6 +45,10 @@ jobs:
         run: |
           set -euo pipefail
           pg_bin=/usr/lib/postgresql/16/bin
+          if [[ ! -x "$pg_bin/initdb" ]]; then
+            sudo apt-get update -qq
+            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends postgresql-16
+          fi
           for executable in initdb pg_ctl postgres psql; do
             if [[ ! -x "$pg_bin/$executable" ]]; then
               echo "::error::Required PostgreSQL 16 executable missing: $pg_bin/$executable"
